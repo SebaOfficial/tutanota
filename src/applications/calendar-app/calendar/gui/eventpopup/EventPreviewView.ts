@@ -41,6 +41,8 @@ import { hasError } from "@tutao/meta"
 import { formatEventDuration, shouldShowTimeZones } from "../DateTimeTextFormatterUtils"
 import { memoized } from "../../../../../ui/utils/memoized"
 import { cleanMailAddress } from "../../../../../ui/utils/FormatUtils"
+import { getLocationUrl } from "../../../../common/misc/MapLinks"
+import { getDeviceMapUrlTemplate } from "../../../../common/misc/DeviceMapLinks"
 
 export type EventPreviewViewAttrs = {
 	calendarEventPreviewModel: CalendarEventPreviewViewModel
@@ -198,7 +200,7 @@ export class EventPreviewView implements Component<EventPreviewViewAttrs> {
 			m(
 				".text-ellipsis.selectable",
 				m(ExternalLink, {
-					href: this.getLocationUrl(location.trim()).toString(),
+					href: this.getLocationUrl(location.trim(), getDeviceMapUrlTemplate()).toString(),
 					text: location,
 					isCompanySite: false,
 				}),
@@ -312,26 +314,6 @@ export class EventPreviewView implements Component<EventPreviewViewAttrs> {
 			m(".flex.col", [calendarName, m("small.text-fade", lang.getTranslationText(calendarType))]),
 		])
 	}
-}
-
-/**
- * if text is a valid absolute url, then returns a URL with text as the href
- * otherwise passes text as the search parameter for open street map
- * @param text
- * @returns {*}
- */
-export function getLocationUrl(text: string): URL {
-	const osmHref = `https://www.openstreetmap.org/search?query=${text}`
-	let url
-
-	try {
-		// if not a valid _absolute_ url then we get an exception
-		url = new URL(text)
-	} catch {
-		url = new URL(osmHref)
-	}
-
-	return url
 }
 
 export function formatRepetitionFrequency(repeatRule: RepeatRule): string | null {

@@ -1,5 +1,11 @@
 // AUTO-GENERATED WITH tutanota-translation-sanitizer. DO NOT EDIT!
 export type TranslationKeyType =
+	| "customMapUrl_label"
+	| "customMapUrl_msg"
+	| "invalidMapUrl_msg"
+	| "mapProvider_label"
+	| "showAddressOnMap_alt"
+	| "systemDefault_label"
 	| "about_label"
 	| "accentColor_label"
 	| "accept_action"

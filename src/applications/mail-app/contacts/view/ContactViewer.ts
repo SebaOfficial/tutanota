@@ -25,6 +25,8 @@ import { Contact, ContactAddress, ContactMessengerHandle, ContactPhoneNumber, Co
 import { ContactAddressType, ContactPhoneNumberType, PartialRecipient } from "../../../../entities/tutanota/Utils"
 import { getContactSocialType, getCustomDateType, getRelationshipType } from "../ContactUtils"
 import { memoized } from "../../../../ui/utils/memoized"
+import { getMapSearchUrl } from "../../../common/misc/MapLinks"
+import { getDeviceMapUrlTemplate } from "../../../common/misc/DeviceMapLinks"
 
 EnvProvider.assertMainOrNode()
 
@@ -382,16 +384,11 @@ export class ContactViewer implements ClassComponent<ContactViewerAttrs> {
 	}
 
 	private renderAddress(address: ContactAddress): Children {
-		let prepAddress: string
-
-		if (address.address.indexOf("\n") !== -1) {
-			prepAddress = encodeURIComponent(address.address.split("\n").join(" "))
-		} else {
-			prepAddress = encodeURIComponent(address.address)
-		}
+		const query = address.address.split("\n").join(" ")
+		const mapUrl = getMapSearchUrl(query, getDeviceMapUrlTemplate())
 
 		const showButton = m(IconButton, {
-			label: "showAddress_alt",
+			label: "showAddressOnMap_alt",
 			click: () => null,
 			icon: Icons.PlaceFilled,
 			size: ButtonSize.Compact,
@@ -401,7 +398,7 @@ export class ContactViewer implements ClassComponent<ContactViewerAttrs> {
 			value: address.address,
 			isReadOnly: true,
 			type: LegacyTextFieldType.Area,
-			injectionsRight: () => m("a", { href: `https://www.openstreetmap.org/search?query=${prepAddress}`, target: "_blank" }, showButton),
+			injectionsRight: () => m("a", { href: mapUrl.toString(), target: "_blank" }, showButton),
 		})
 	}
 }

@@ -226,6 +226,8 @@ o.spec("DeviceConfig", function () {
 				installationDate: getStartOfDay(new Date()).getTime().toString(),
 				isUndoSendEnabled: true,
 				collapsedMailGroups: {},
+				mapProvider: null,
+				customMapUrlTemplate: "",
 				folderListSize: {},
 				downloadArchivesOnMeteredConnection: DownloadArchivesOnMeteredConnection.UNDECIDED,
 			}
