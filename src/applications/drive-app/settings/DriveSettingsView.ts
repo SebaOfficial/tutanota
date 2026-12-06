@@ -22,7 +22,7 @@ export function makeDriveSettings(
 	return [
 		{
 			name: lang.getTranslation("userSettings_label"),
-			settings: [loginSettings(credentialsProvider, systemFacade), appearanceSettings()],
+			settings: [loginSettings(credentialsProvider, systemFacade), appearanceSettings(false)],
 		},
 		adminSettingsSection(logins, entityClient, themeController, whitelabelThemeGenerator, customerFacade),
 		subscriptionSettingsSection(logins, mobilePaymentsFacade),

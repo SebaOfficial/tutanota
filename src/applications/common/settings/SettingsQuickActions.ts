@@ -208,6 +208,10 @@ function appearanceSettings(router: Router): readonly QuickAction[] {
 			exec: () => routeToFolderSection(router, folder, "colortheme"),
 		},
 		{
+			description: `${appearanceSettingsLabel} ${lang.getTranslationText("mapProvider_label")}`,
+			exec: () => routeToFolderSection(router, folder, "maplinks"),
+		},
+		{
 			description: `${appearanceSettingsLabel} ${lang.getTranslationText("weekScrollTime_label")}`,
 			exec: () => routeToFolderSection(router, folder, "weekscrolltime"),
 		},

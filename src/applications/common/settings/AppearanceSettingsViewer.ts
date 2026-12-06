@@ -12,11 +12,15 @@ import { EntityUpdateData, isUpdateForTypeRef } from "../../../platform-kit/inst
 import { getHourCycle } from "../../../entities/tutanota/Utils"
 import { UserSettingsGroupRootTypeRef } from "@tutao/entities/tutanota"
 import { deviceConfig } from "../misc/DeviceConfig"
+import { MapLinkSettings } from "./MapLinkSettings"
 import { idToElementId } from "@tutao/meta"
 import { Singletons } from "../../../platform-kit/singletons/singleton"
 
 export class AppearanceSettingsViewer implements UpdatableSettingsViewer {
 	private _customThemes: Array<ThemeId> | null = null
+
+	/** @param showMapSettings false for apps which never show locations */
+	constructor(private readonly showMapSettings: boolean = true) {}
 
 	oncreate() {
 		locator.themeController.getCustomThemes().then((themes) => {
@@ -50,6 +54,7 @@ export class AppearanceSettingsViewer implements UpdatableSettingsViewer {
 			m("#devicesettings.h4.mt-32", lang.get("settingsForDevice_label")),
 			m("#language", m(LanguageDropdown, { variant: "TextField", deviceConfig })),
 			this._renderThemeSelector(),
+			this.showMapSettings ? m("#maplinks", m(MapLinkSettings)) : null,
 			m("#usersettings.h4.mt-32", lang.get("userSettings_label")),
 			m("#hourformat", m(DropDownSelector, hourFormatDropDownAttrs)),
 		])

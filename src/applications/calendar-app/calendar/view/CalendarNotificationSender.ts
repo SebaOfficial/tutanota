@@ -11,7 +11,7 @@ import { findRecipientWithAddress } from "../../../common/api/common/utils/Commo
 
 import { calendarAttendeeStatusSymbol, eventInviteEmailTypeToCalendarAttendeeStatus } from "../gui/CalendarGuiUtils.js"
 import { RecipientField } from "../../../common/mailFunctionality/SharedMailUtils.js"
-import { getLocationUrl } from "../gui/eventpopup/EventPreviewView"
+import { getLocationUrl } from "../../../common/misc/MapLinks"
 import { ProgrammingError } from "@tutao/app-env"
 import { ofClassAsync } from "../../../../platform-kit/utils/PromiseUtils"
 import { formatEventDuration } from "../gui/DateTimeTextFormatterUtils"

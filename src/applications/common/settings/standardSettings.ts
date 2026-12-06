@@ -42,12 +42,12 @@ export function loginSettings(credentialsProvider: CredentialsProvider, systemFa
 	)
 }
 
-export function appearanceSettings(): SettingsFolder<unknown> {
+export function appearanceSettings(showMapSettings: boolean = true): SettingsFolder<unknown> {
 	return new SettingsFolder(
 		() => "appearanceSettings_label",
 		() => Icons.ColorpaletteFilled,
 		"appearance",
-		() => new AppearanceSettingsViewer(),
+		() => new AppearanceSettingsViewer(showMapSettings),
 		undefined,
 	)
 }

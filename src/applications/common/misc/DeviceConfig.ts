@@ -12,6 +12,7 @@ import stream from "mithril/stream"
 import { ThemeConfigurator } from "../../../ui/ThemeController"
 import { CheckBrowser } from "../../../ui/CheckBrowser"
 import { Singletons } from "../../../platform-kit/singletons/singleton"
+import type { MapProvider } from "./MapLinks"
 
 EnvProvider.assertMainOrNodeBoot()
 export const defaultThemePreference: ThemePreference = "auto:light|dark"
@@ -105,6 +106,10 @@ interface ConfigObject {
 	scrollTime: number
 	/** map from user id to a list of collapsed mailGroups (mailGroupId)*/
 	collapsedMailGroups: Record<Id, Id[]>
+	/** How to open locations in a map, null if the user has not chosen and the platform default applies */
+	mapProvider: MapProvider | null
+	/** URL template used with the custom map provider, kept when switching to another provider */
+	customMapUrlTemplate: string
 }
 
 /**
@@ -177,6 +182,8 @@ export class DeviceConfig implements UsageTestStorage, NewsItemStorage, ThemeCon
 			isUndoSendEnabled: loadedConfig.isUndoSendEnabled ?? true,
 			downloadArchivesOnMeteredConnection: loadedConfig.downloadArchivesOnMeteredConnection ?? DownloadArchivesOnMeteredConnection.UNDECIDED,
 			collapsedMailGroups: loadedConfig.collapsedMailGroups ?? {},
+			mapProvider: loadedConfig.mapProvider ?? null,
+			customMapUrlTemplate: loadedConfig.customMapUrlTemplate ?? "",
 		}
 
 		this.lastSyncStream(new Map(Object.entries(this.config.lastExternalCalendarSync)))
@@ -600,6 +607,24 @@ export class DeviceConfig implements UsageTestStorage, NewsItemStorage, ThemeCon
 		} catch (e) {
 			return null
 		}
+	}
+
+	getMapProvider(): MapProvider | null {
+		return this.config.mapProvider
+	}
+
+	setMapProvider(provider: MapProvider) {
+		this.config.mapProvider = provider
+		this.writeToStorage()
+	}
+
+	getCustomMapUrlTemplate(): string {
+		return this.config.customMapUrlTemplate
+	}
+
+	setCustomMapUrlTemplate(template: string) {
+		this.config.customMapUrlTemplate = template
+		this.writeToStorage()
 	}
 
 	public getInstallationDate(): Date {
